@@ -39,3 +39,46 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-35% 0px -55% 0px' });
   sections.forEach(section => sectionObserver.observe(section));
 }
+
+
+// Interactive About Me scrapbook notes.
+const aboutNotes = {
+  education: { title: 'Education', icon: '🎓' },
+  college: { title: 'My college', icon: '♡' },
+  experience: { title: 'Experience', icon: '💻' },
+  sports: { title: 'Sports', icon: '🏏' },
+  interests: { title: 'Little things I love', icon: '🎧' },
+  personality: { title: 'My personality', icon: '✨' },
+  next: { title: "What's next?", icon: '🚀' }
+};
+const noteDialog = document.querySelector('#about-note-dialog');
+const noteBackdrop = document.querySelector('.dialog-backdrop');
+const noteTitle = noteDialog?.querySelector('.dialog-title');
+const noteIcon = noteDialog?.querySelector('.dialog-icon');
+const noteClose = noteDialog?.querySelector('.dialog-close');
+let lastNoteTrigger = null;
+function closeAboutNote() {
+  if (!noteDialog || !noteBackdrop) return;
+  noteDialog.hidden = true;
+  noteBackdrop.hidden = true;
+  document.body.classList.remove('note-open');
+  lastNoteTrigger?.focus();
+}
+document.querySelectorAll('.about-note').forEach(note => {
+  note.addEventListener('click', () => {
+    const content = aboutNotes[note.dataset.note];
+    if (!content || !noteDialog || !noteBackdrop) return;
+    lastNoteTrigger = note;
+    noteTitle.textContent = content.title;
+    noteIcon.textContent = content.icon;
+    noteDialog.hidden = false;
+    noteBackdrop.hidden = false;
+    document.body.classList.add('note-open');
+    noteClose?.focus();
+  });
+});
+noteClose?.addEventListener('click', closeAboutNote);
+noteBackdrop?.addEventListener('click', closeAboutNote);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && noteDialog && !noteDialog.hidden) closeAboutNote();
+});
