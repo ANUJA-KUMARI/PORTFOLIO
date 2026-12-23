@@ -25,3 +25,10 @@
 body.note-open{overflow:hidden}
 @media(max-width:760px){.about-scrapbook{padding:48px 16px 36px}.about-scrapbook:before{inset:125px 2% 28px}.about-board{min-height:990px;max-width:560px}.about-character{top:46%;width:clamp(190px,48vw,255px)}.about-character img{height:275px}.about-note{width:clamp(135px,36vw,170px);min-height:125px;padding:20px 10px 12px}.about-note strong{font-size:24px}.about-note small{font-size:16px}.note-education{top:2%;left:1%}.note-college{top:4%;right:1%}.note-experience{top:27%;left:0}.note-sports{top:29%;right:0}.note-interests{bottom:3%;left:1%}.note-personality{bottom:2%;right:1%}.note-next{bottom:25%;left:1%}.about-doodle-one{top:18%;left:40%}.about-doodle-two{top:20%;right:38%}.about-doodle-three{bottom:20%;right:35%}.arrow-one{top:24%;left:26%}.arrow-two{bottom:23%;right:24%}}
 @media(max-width:390px){.about-board{min-height:930px}.about-note{width:132px;min-height:118px}.about-character{width:185px}.about-character img{height:245px}.about-note strong{font-size:22px}.about-note small{font-size:15px}}
+
+/* Crop the stray sentence baked into the bottom of the reference artwork. */
+.photo-frame img,
+.about-character img{
+  object-fit: cover;
+  object-position: center top;
+}
