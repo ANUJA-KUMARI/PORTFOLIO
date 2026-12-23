@@ -28,7 +28,4 @@ body.note-open{overflow:hidden}
 
 /* Crop the stray sentence baked into the bottom of the reference artwork. */
 .photo-frame img,
-.about-character img{
-  object-fit: cover;
-  object-position: center top;
-}
+.about-character img{object-fit:contain;object-position:center top;background:#f3e6e6;}
