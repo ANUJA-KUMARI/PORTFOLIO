@@ -83,3 +83,43 @@ body.note-open{overflow:hidden}
   .about-board .arrow-one{top:39%;left:24%;transform:rotate(24deg)}
   .about-board .arrow-two{bottom:25%;right:24%;transform:rotate(-22deg)}
 }
+
+/* Chapter 03 — tiny running code buddies */
+.toolbox-chapter{position:relative;min-height:100vh;padding:clamp(55px,7vw,90px) clamp(18px,5vw,76px) 60px;background:#f9e4e9;overflow:hidden;isolation:isolate}
+.toolbox-heading{text-align:center;position:relative;z-index:2}
+.toolbox-heading .section-title{margin:10px 0;color:var(--ink)}
+.toolbox-heading .section-title span{color:var(--pink-deep)}
+.toolbox-intro{font-size:clamp(20px,2.4vw,29px);margin:10px 0 0;color:#765a6b}
+.code-playground{position:relative;max-width:1120px;min-height:590px;margin:38px auto 0;border:2px dashed rgba(216,94,134,.3);border-radius:46% 4% 5% 4% / 5% 5% 4% 5%;background:rgba(255,250,247,.83);box-shadow:0 12px 28px var(--shadow);overflow:hidden}
+.playground-label{position:absolute;top:18px;left:50%;transform:translateX(-50%) rotate(-2deg);font-size:22px;color:#987084;white-space:nowrap}
+.playground-doodle{position:absolute;pointer-events:none;color:var(--pink-deep)}
+.doodle-gear{top:14%;left:47%;font-size:44px;animation:tool-spin 14s linear infinite}
+.doodle-spark-a{top:28%;right:9%;font-size:38px;color:#d8a52d}
+.doodle-spark-b{bottom:15%;left:12%;font-size:42px}
+.code-buddy{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 9px 8px;border:0;background:transparent;cursor:pointer;color:var(--ink);font-family:'Caveat',cursive;transition:filter .2s ease;animation:buddy-run 3.4s ease-in-out infinite}
+.code-buddy:before{content:"";position:absolute;z-index:-1;inset:5px -7px 18px;background:rgba(255,255,255,.76);border:1px solid rgba(115,81,98,.12);border-radius:44% 56% 50% 48%;box-shadow:2px 4px 8px rgba(77,48,60,.1);transform:rotate(-7deg)}
+.buddy-emoji{font-family:system-ui,sans-serif;font-size:clamp(42px,5.5vw,68px);line-height:1.15;filter:drop-shadow(1px 3px 1px rgba(70,40,60,.15));animation:buddy-bounce .48s ease-in-out infinite alternate}
+.buddy-name{font-size:21px;font-weight:700;color:#604258;white-space:nowrap}
+.code-buddy:after{content:"";position:absolute;bottom:2px;left:calc(50% - 12px);width:24px;height:7px;border-radius:50%;background:rgba(67,46,60,.15);filter:blur(2px)}
+.code-buddy:hover,.code-buddy:focus-visible,.code-buddy.selected{z-index:5;filter:drop-shadow(0 5px 8px rgba(216,94,134,.25));outline:2px dashed var(--pink-deep);outline-offset:5px;border-radius:20px}
+.code-buddy:hover .buddy-emoji,.code-buddy.selected .buddy-emoji{animation:buddy-hop .42s ease-in-out infinite alternate}
+.buddy-python{top:17%;left:12%;animation-delay:-.3s}.buddy-c{top:35%;left:42%;animation-delay:-1.2s}.buddy-js{top:18%;right:13%;animation-delay:-2.1s}.buddy-java{top:60%;left:18%;animation-delay:-.8s}.buddy-html{top:62%;right:16%;animation-delay:-1.7s}.buddy-css{top:43%;right:39%;animation-delay:-2.6s}.buddy-sql{bottom:8%;left:48%;animation-delay:-1.4s}
+.language-speech{position:absolute;z-index:6;left:50%;top:50%;width:min(410px,68%);min-height:168px;transform:translate(-50%,-50%) rotate(-1deg);padding:23px 28px 20px;background:#fff7d9;border:1.5px solid #e6d6a8;border-radius:22px 22px 22px 5px;box-shadow:0 12px 26px rgba(77,48,60,.17);text-align:center;transition:transform .25s ease,opacity .25s ease}
+.language-speech.has-message{animation:speech-pop .28s ease-out}
+.speech-tail{position:absolute;left:30px;bottom:-17px;width:28px;height:28px;background:#fff7d9;border-left:1.5px solid #e6d6a8;border-bottom:1.5px solid #e6d6a8;transform:skew(-25deg) rotate(-25deg)}
+.speech-kicker{font-size:19px;color:#987084}.speech-title{font:700 clamp(28px,3vw,37px)/1 'Caveat',cursive;color:var(--pink-deep);margin:5px 0 8px}.speech-text{font:400 clamp(18px,2vw,23px)/1.35 'Kalam',cursive;color:var(--ink);margin:0}
+.toolbox-footnote{text-align:center;font-size:22px;color:#765a6b;margin:20px 0 0}
+@keyframes buddy-bounce{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-9px) rotate(5deg)}}
+@keyframes buddy-hop{to{transform:translateY(-13px) rotate(9deg) scale(1.08)}}
+@keyframes buddy-run{0%,100%{translate:0 0}25%{translate:7px -5px}50%{translate:-5px 3px}75%{translate:4px 5px}}
+@keyframes speech-pop{from{opacity:.65;transform:translate(-50%,-46%) scale(.94) rotate(-2deg)}to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-1deg)}}
+@keyframes tool-spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ .toolbox-chapter{padding:48px 16px 42px}
+ .code-playground{min-height:760px;margin-top:28px;border-radius:28px 10px 28px 10px}
+ .language-speech{top:50%;width:calc(100% - 34px);min-height:175px;padding:20px 20px}
+ .buddy-python{top:12%;left:7%}.buddy-js{top:12%;right:7%}.buddy-c{top:31%;left:37%}.buddy-java{top:40%;left:5%}.buddy-css{top:40%;right:5%}.buddy-html{top:68%;left:12%}.buddy-sql{top:68%;right:12%;left:auto;bottom:auto}
+ .buddy-emoji{font-size:54px}.buddy-name{font-size:18px}
+ .doodle-gear{top:25%;left:48%}.doodle-spark-a{top:57%;right:5%}.doodle-spark-b{bottom:7%;left:7%}
+}
+@media(prefers-reduced-motion:reduce){.code-buddy,.buddy-emoji,.doodle-gear{animation:none!important}.code-buddy{translate:none!important}}
