@@ -119,6 +119,24 @@ document.querySelectorAll('.code-buddy').forEach(buddy => {
     speechKicker.textContent = story.emoji + ' ' + story.name + ' says...';
     speechTitle.textContent = "Hiii! I'm " + story.name + '!';
     speechText.textContent = story.line;
+    speechPanel.hidden = false;
+    const playground = buddy.closest('.code-playground');
+    const buddyRect = buddy.getBoundingClientRect();
+    const boardRect = playground.getBoundingClientRect();
+    const panelWidth = Math.min(370, boardRect.width * 0.42);
+    const panelHeight = speechPanel.offsetHeight || 190;
+    let left = buddyRect.right - boardRect.left + 18;
+    if (left + panelWidth > boardRect.width - 12) left = buddyRect.left - boardRect.left - panelWidth - 18;
+    left = Math.max(12, Math.min(left, boardRect.width - panelWidth - 12));
+    let top = buddyRect.top - boardRect.top + buddyRect.height / 2 - panelHeight / 2;
+    top = Math.max(58, Math.min(top, boardRect.height - panelHeight - 18));
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      left = Math.max(12, Math.min(buddyRect.left - boardRect.left + buddyRect.width / 2 - panelWidth / 2, boardRect.width - panelWidth - 12));
+      top = buddyRect.top - boardRect.top + buddyRect.height + 16;
+      if (top + panelHeight > boardRect.height - 12) top = Math.max(58, buddyRect.top - boardRect.top - panelHeight - 14);
+    }
+    speechPanel.style.left = left + 'px';
+    speechPanel.style.top = top + 'px';
     speechPanel.classList.remove('has-message');
     void speechPanel.offsetWidth;
     speechPanel.classList.add('has-message');
