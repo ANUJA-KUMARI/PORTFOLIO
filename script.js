@@ -85,21 +85,28 @@ document.addEventListener('keydown', event => {
 });
 
 
-// Chapter 03: choose a running code buddy to hear its introduction.
+// Chapter 03: click a skill-runner to hear its first-person introduction.
 const languageStories = {
-  python: { name: 'Python', emoji: '🐍', line: "Hiii! I'm Python. She comes to me when she wants to get things done faster without writing too much code. I keep her company while she's training ML models. Sometimes we struggle together, but she always comes back to me because I feel like home for her. ♡" },
-  c: { name: 'C', emoji: '🧩', line: "Hey! I'm C. I make her slow down and think about every little detail — memory, pointers and what's happening under the hood. I can be a tough one, but I make her think like a programmer!" },
-  javascript: { name: 'JavaScript', emoji: '🟨', line: "Hiii! I'm JavaScript. I bring her pages to life with clicks, interactions and animations. Whenever she wants a website to feel less like a page and more like an experience, she calls me!" },
-  java: { name: 'Java', emoji: '☕', line: "Hello there! I'm Java. I like things organised and structured. She practices object-oriented programming with me and uses me to understand how bigger applications are put together." },
-  html: { name: 'HTML', emoji: '🧱', line: "Hey! I'm HTML. I'm the one who gives her web pages their structure. Headings, sections, buttons — I make sure everything has a place before the styling party begins!" },
-  css: { name: 'CSS', emoji: '🎨', line: "Hellooo, I'm CSS! I'm here for the colours, layouts and all the pretty details. She brings me her creative ideas, and together we make the web look like her little scrapbook." },
-  sql: { name: 'SQL', emoji: '🗄️', line: "Hi! I'm SQL. She calls me when her data needs some organisation. Tables, joins and queries are my thing — I help her find exactly what she's looking for!" }
+  python: { name: 'Python', emoji: '🐍', line: "Hiii! I'm Python. She uses me for machine learning, computer vision, data work and quick experiments. I help her move from an idea to a working model without too much fuss. Even when model training gets tricky, she keeps coming back to me — I feel like home! ♡" },
+  cpp: { name: 'C++', emoji: '⚙️', line: "Hey! I'm C++. She brings me out for problem-solving, algorithms and data structures. I make her think carefully about efficiency — no shortcuts with me!" },
+  c: { name: 'C', emoji: '🧩', line: "Hi, I'm C! I'm the one who makes her pay attention to memory, pointers and the little details happening under the hood. I can be strict, but I build strong fundamentals." },
+  javascript: { name: 'JavaScript', emoji: '🟨', line: "Hellooo! I'm JavaScript. I make websites interactive — buttons, events, dynamic pages and all those little details that make a project feel alive." },
+  typescript: { name: 'TypeScript', emoji: '🔷', line: "Hey, I'm TypeScript! I'm JavaScript's organised sibling. I help her build larger applications with clearer types and fewer unexpected surprises." },
+  sql: { name: 'SQL', emoji: '🗄️', line: "I'm SQL! She calls me when data needs structure. Tables, joins and queries are my thing — I help her store information and find the right records." },
+  pytorch: { name: 'PyTorch', emoji: '🔥', line: "Hey! I'm PyTorch. I join her deep-learning experiments, from building neural networks to training and evaluating computer-vision models." },
+  sklearn: { name: 'Scikit-learn', emoji: '🌳', line: "Hi there, I'm Scikit-learn! I help her prepare data, train classical ML models and compare their performance. Clean experiments make me happy!" },
+  fastapi: { name: 'FastAPI', emoji: '⚡', line: "I'm FastAPI! She uses me to put model predictions behind APIs, so a trained model can actually be used by an application." },
+  flask: { name: 'Flask', emoji: '🧪', line: "Hello, I'm Flask! I'm a lightweight web framework she has used while building a secure online examination system. Small, flexible and ready to help!" },
+  node: { name: 'Node.js & Express', emoji: '🌿', line: "We're Node.js and Express! We help her build server-side applications, REST endpoints, routes and middleware. The backend is our playground!" },
+  next: { name: 'Next.js', emoji: '▲', line: "Hey, I'm Next.js! She uses me with TypeScript to build web applications and bring interfaces and application logic together." },
+  docker: { name: 'Docker', emoji: '🐳', line: "Hi! I'm Docker. I help package applications and their dependencies so they can run more consistently across environments." }
 };
 const speechPanel = document.querySelector('#language-speech');
 const speechTitle = speechPanel?.querySelector('.speech-title');
 const speechText = speechPanel?.querySelector('.speech-text');
 const speechKicker = speechPanel?.querySelector('.speech-kicker');
 document.querySelectorAll('.code-buddy').forEach(buddy => {
+  buddy.setAttribute('aria-pressed', 'false');
   buddy.addEventListener('click', () => {
     const story = languageStories[buddy.dataset.language];
     if (!story || !speechPanel) return;
@@ -110,7 +117,7 @@ document.querySelectorAll('.code-buddy').forEach(buddy => {
     buddy.classList.add('selected');
     buddy.setAttribute('aria-pressed', 'true');
     speechKicker.textContent = story.emoji + ' ' + story.name + ' says...';
-    speechTitle.textContent = 'Hiii! I\'m ' + story.name + '!';
+    speechTitle.textContent = "Hiii! I'm " + story.name + '!';
     speechText.textContent = story.line;
     speechPanel.classList.remove('has-message');
     void speechPanel.offsetWidth;
