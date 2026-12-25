@@ -49,7 +49,8 @@ const aboutNotes = {
   sports: { title: 'Sports', icon: '🏏' },
   interests: { title: 'Little things I love', icon: '🎧' },
   personality: { title: 'My personality', icon: '✨' },
-  next: { title: "What's next?", icon: '🚀' }
+  next: { title: "What's next?", icon: '🚀' },
+  funny: { title: 'Random funny facts', icon: '🤭' }
 };
 const noteDialog = document.querySelector('#about-note-dialog');
 const noteBackdrop = document.querySelector('.dialog-backdrop');
