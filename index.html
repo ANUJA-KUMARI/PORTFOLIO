@@ -135,45 +135,61 @@
       <div class="toolbox-heading">
         <p class="eyebrow handwritten">✿ chapter 03 · meet my coding buddies</p>
         <h2 id="toolbox-title" class="section-title handwritten">My little <span>toolbox!</span></h2>
-        <p class="toolbox-intro handwritten">They're always running around in my head... tap one and let it talk! ♡</p>
+        <p class="toolbox-intro handwritten">Tiny skills, tiny legs, big coding energy. Pick one to hear it talk! ♡</p>
       </div>
-
-      <div class="code-playground" aria-label="Choose a programming language to hear what it says">
+      <div class="code-playground" aria-label="Choose a skill character to hear it speak">
         <span class="playground-doodle doodle-gear" aria-hidden="true">⚙</span>
         <span class="playground-doodle doodle-spark-a" aria-hidden="true">✦</span>
         <span class="playground-doodle doodle-spark-b" aria-hidden="true">♡</span>
-        <span class="playground-label handwritten">the little code playground</span>
+        <span class="playground-label handwritten">the little skill playground</span>
 
-        <button class="code-buddy buddy-python" type="button" data-language="python" aria-label="Hear Python speak">
-          <span class="buddy-emoji">🐍</span><span class="buddy-name handwritten">Python</span>
+        <button class="code-buddy buddy-python" type="button" data-language="python" aria-label="Python">
+          <span class="buddy-emoji">🐍</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">Python</span>
         </button>
-        <button class="code-buddy buddy-c" type="button" data-language="c" aria-label="Hear C speak">
-          <span class="buddy-emoji">🧩</span><span class="buddy-name handwritten">C</span>
+        <button class="code-buddy buddy-cpp" type="button" data-language="cpp" aria-label="C plus plus">
+          <span class="buddy-emoji">⚙️</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">C++</span>
         </button>
-        <button class="code-buddy buddy-js" type="button" data-language="javascript" aria-label="Hear JavaScript speak">
-          <span class="buddy-emoji">🟨</span><span class="buddy-name handwritten">JavaScript</span>
+        <button class="code-buddy buddy-c" type="button" data-language="c" aria-label="C">
+          <span class="buddy-emoji">🧩</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">C</span>
         </button>
-        <button class="code-buddy buddy-java" type="button" data-language="java" aria-label="Hear Java speak">
-          <span class="buddy-emoji">☕</span><span class="buddy-name handwritten">Java</span>
+        <button class="code-buddy buddy-js" type="button" data-language="javascript" aria-label="JavaScript">
+          <span class="buddy-emoji">🟨</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">JavaScript</span>
         </button>
-        <button class="code-buddy buddy-html" type="button" data-language="html" aria-label="Hear HTML speak">
-          <span class="buddy-emoji">🧱</span><span class="buddy-name handwritten">HTML</span>
+        <button class="code-buddy buddy-ts" type="button" data-language="typescript" aria-label="TypeScript">
+          <span class="buddy-emoji">🔷</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">TypeScript</span>
         </button>
-        <button class="code-buddy buddy-css" type="button" data-language="css" aria-label="Hear CSS speak">
-          <span class="buddy-emoji">🎨</span><span class="buddy-name handwritten">CSS</span>
+        <button class="code-buddy buddy-sql" type="button" data-language="sql" aria-label="SQL">
+          <span class="buddy-emoji">🗄️</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">SQL</span>
         </button>
-        <button class="code-buddy buddy-sql" type="button" data-language="sql" aria-label="Hear SQL speak">
-          <span class="buddy-emoji">🗄️</span><span class="buddy-name handwritten">SQL</span>
+        <button class="code-buddy buddy-pytorch" type="button" data-language="pytorch" aria-label="PyTorch">
+          <span class="buddy-emoji">🔥</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">PyTorch</span>
         </button>
-
+        <button class="code-buddy buddy-sklearn" type="button" data-language="sklearn" aria-label="Scikit-learn">
+          <span class="buddy-emoji">🌳</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">Scikit-learn</span>
+        </button>
+        <button class="code-buddy buddy-fastapi" type="button" data-language="fastapi" aria-label="FastAPI">
+          <span class="buddy-emoji">⚡</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">FastAPI</span>
+        </button>
+        <button class="code-buddy buddy-flask" type="button" data-language="flask" aria-label="Flask">
+          <span class="buddy-emoji">🧪</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">Flask</span>
+        </button>
+        <button class="code-buddy buddy-node" type="button" data-language="node" aria-label="Node and Express">
+          <span class="buddy-emoji">🌿</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">Node / Express</span>
+        </button>
+        <button class="code-buddy buddy-next" type="button" data-language="next" aria-label="Next.js">
+          <span class="buddy-emoji">▲</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">Next.js</span>
+        </button>
+        <button class="code-buddy buddy-docker" type="button" data-language="docker" aria-label="Docker">
+          <span class="buddy-emoji">🐳</span><span class="buddy-legs" aria-hidden="true"><i></i><i></i></span><span class="buddy-name handwritten">Docker</span>
+        </button>
         <div class="language-speech" id="language-speech" aria-live="polite">
           <span class="speech-tail" aria-hidden="true"></span>
           <span class="speech-kicker handwritten">psst... pick a buddy!</span>
           <h3 class="speech-title handwritten">Who's talking?</h3>
-          <p class="speech-text handwritten">Tap one of the little runners and they'll tell you what they do with me. ♡</p>
+          <p class="speech-text handwritten">Tap a tiny runner and they'll tell you what we build together. ♡</p>
         </div>
       </div>
-      <p class="toolbox-footnote handwritten">no rankings here — just a bunch of tools with very different personalities ✿</p>
+      <p class="toolbox-footnote handwritten">a little collection of languages, ML tools & things I build with ✿</p>
     </section>
     <section class="next-chapter chapter" id="projects"><p class="eyebrow handwritten">✿ chapter 04</p><h2 class="section-title handwritten">Things I've <span>made.</span></h2><p class="body-note handwritten">Projects, experiments and happy little accidents.</p></section>
     <section class="next-chapter chapter" id="experience"><p class="eyebrow handwritten">✿ chapter 05</p><h2 class="section-title handwritten">The plot <span>so far.</span></h2><p class="body-note handwritten">A few milestones from my learning and building journey.</p></section>
