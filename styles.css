@@ -167,3 +167,38 @@ body.note-open{overflow:hidden}
  .language-speech{top:50%;width:calc(100% - 34px);min-height:190px}
 }
 @media(prefers-reduced-motion:reduce){.code-buddy,.buddy-emoji,.buddy-legs i,.doodle-gear{animation:none!important}}
+
+/* Expressive emoji buddies: eyes, waving arms, and a cloud note beside the selected buddy. */
+.code-buddy{overflow:visible;animation:buddy-wander 6s ease-in-out infinite}
+.buddy-emoji{position:relative;z-index:2;line-height:1.12}
+.buddy-face{position:absolute;z-index:4;top:17px;left:50%;width:29px;height:13px;transform:translateX(-50%);pointer-events:none}
+.buddy-face i{position:absolute;top:1px;width:4px;height:6px;background:#342633;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.buddy-face i:first-child{left:6px}.buddy-face i:nth-child(2){right:6px}
+.buddy-face b{position:absolute;left:50%;top:8px;width:7px;height:3px;border-bottom:1.5px solid #8c465e;border-radius:0 0 8px 8px;transform:translateX(-50%)}
+.buddy-arms{position:absolute;z-index:1;top:34px;left:50%;width:88px;height:32px;transform:translateX(-50%);pointer-events:none}
+.buddy-arms i{position:absolute;top:0;width:23px;height:7px;border-radius:8px;background:#f0b6a5;border:1px solid #9b6d6b}
+.buddy-arms i:first-child{left:0;transform:rotate(28deg)}
+.buddy-arms i:nth-child(2){right:0;transform:rotate(-35deg)}
+.buddy-arms .wave-hand{position:absolute;right:-9px;top:-23px;font-style:normal;font-size:20px;background:transparent;border:0;transform-origin:70% 85%;animation:wave-hello .65s ease-in-out infinite alternate}
+.buddy-legs{height:23px;margin-top:-1px}
+.buddy-legs i{width:6px;height:19px;background:#493748;border-radius:8px}
+.buddy-legs i:after{width:12px;height:6px;left:-3px;background:#493748}
+.language-speech[hidden]{display:none}
+.language-speech{left:0;top:0;width:min(370px,42%);min-height:0;padding:23px 25px;background:#fff;border:2px solid #eadfe7;border-radius:28px 25px 30px 24px;box-shadow:0 10px 25px rgba(77,48,60,.18);transform:none;z-index:12;text-align:left}
+.language-speech:before,.language-speech:after{content:"";position:absolute;z-index:-1;background:#fff;border:2px solid #eadfe7;border-radius:50%}
+.language-speech:before{width:34px;height:28px;left:22px;bottom:-13px;border-top:0;border-right:0}
+.language-speech:after{width:18px;height:16px;left:9px;bottom:-26px;border-top:0;border-right:0}
+.speech-tail{display:none}
+.speech-kicker{font-size:18px}.speech-title{font-size:32px}.speech-text{font-size:21px;line-height:1.35}
+.language-speech.has-message{animation:cloud-pop .25s ease-out}
+.code-buddy.selected{z-index:11}
+.code-buddy.selected .wave-hand{animation:wave-hello .18s ease-in-out infinite alternate}
+@keyframes wave-hello{from{transform:rotate(-24deg)}to{transform:rotate(28deg)}}
+@keyframes cloud-pop{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
+@media(max-width:760px){
+ .language-speech{width:min(300px,78%);padding:18px 19px}
+ .speech-title{font-size:28px}.speech-text{font-size:18px}
+ .buddy-face{top:14px}
+ .buddy-arms{top:30px}
+}
+@media(prefers-reduced-motion:reduce){.buddy-arms .wave-hand,.code-buddy.selected .wave-hand{animation:none!important}}
