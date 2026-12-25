@@ -64,3 +64,22 @@ body.note-open{overflow:hidden}
   .about-board .about-note small{font-size:14px}
   .about-board .about-character{width:min(78%,250px)}
 }
+
+/* Desktop scrapbook scatter: irregular positions, varied angles and breathing room. */
+@media(min-width:761px){
+  .about-board{min-height:1040px}
+  .about-board .note-education{top:4%;left:11%;right:auto;bottom:auto;transform:rotate(-7deg)}
+  .about-board .note-college{top:2%;right:10%;left:auto;bottom:auto;transform:rotate(5deg)}
+  .about-board .note-experience{top:34%;left:1%;right:auto;bottom:auto;transform:rotate(4deg)}
+  .about-board .note-sports{top:25%;right:1%;left:auto;bottom:auto;transform:rotate(-6deg)}
+  .about-board .note-interests{top:68%;left:5%;right:auto;bottom:auto;transform:rotate(6deg)}
+  .about-board .note-personality{top:65%;right:4%;left:auto;bottom:auto;transform:rotate(-4deg)}
+  .about-board .note-next{top:83%;left:29%;right:auto;bottom:auto;transform:rotate(-5deg)}
+  .about-board .note-funny{top:84%;right:25%;left:auto;bottom:auto;transform:rotate(7deg)}
+  .about-board .about-character{top:47%;width:clamp(220px,25vw,330px)}
+  .about-board .about-doodle-one{top:16%;left:37%}
+  .about-board .about-doodle-two{top:19%;right:35%}
+  .about-board .about-doodle-three{bottom:9%;right:42%}
+  .about-board .arrow-one{top:39%;left:24%;transform:rotate(24deg)}
+  .about-board .arrow-two{bottom:25%;right:24%;transform:rotate(-22deg)}
+}
