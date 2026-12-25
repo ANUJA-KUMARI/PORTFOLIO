@@ -238,3 +238,53 @@ body.note-open{overflow:hidden}
  .language-speech:before{left:24px;top:-13px;transform:rotate(135deg)}
 }
 @media(prefers-reduced-motion:reduce){.code-buddy,.buddy-art{animation:none!important}}
+
+/* Chapter 03: arrange all mascot characters in a clean, playful grid. */
+.code-playground{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:center;
+  justify-items:center;
+  gap:24px 18px;
+  min-height:0;
+  height:auto;
+  padding:78px 34px 34px;
+  overflow:visible;
+  border-radius:34px 12px 34px 12px;
+}
+.playground-label{top:20px}
+.code-playground .code-buddy{
+  position:relative!important;
+  inset:auto!important;
+  width:100%;
+  max-width:190px;
+  min-height:0;
+  height:auto;
+  padding:8px 5px 10px;
+  margin:0;
+  animation:none;
+  translate:none;
+  justify-self:center;
+}
+.code-playground .buddy-art{
+  width:100%;
+  height:clamp(125px,14vw,175px);
+  object-fit:contain;
+  animation:mascot-idle 2.2s ease-in-out infinite;
+}
+.code-playground .code-buddy:nth-of-type(3n) .buddy-art{animation-delay:-.7s}
+.code-playground .code-buddy:nth-of-type(3n + 1) .buddy-art{animation-delay:-1.3s}
+.code-playground .code-buddy:hover .buddy-art,
+.code-playground .code-buddy.selected .buddy-art{animation:mascot-wave .8s ease-in-out infinite}
+.code-playground .buddy-name{margin-top:2px}
+.language-speech{max-width:390px}
+@media(max-width:900px){
+  .code-playground{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px;padding:76px 22px 28px}
+  .code-playground .buddy-art{height:clamp(118px,18vw,155px)}
+}
+@media(max-width:600px){
+  .code-playground{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px;padding:70px 12px 24px}
+  .code-playground .code-buddy{max-width:165px}
+  .code-playground .buddy-art{height:clamp(112px,34vw,150px)}
+  .code-playground .buddy-name{font-size:17px}
+}
