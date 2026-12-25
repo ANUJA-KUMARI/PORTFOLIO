@@ -99,7 +99,11 @@ const languageStories = {
   flask: { name: 'Flask', emoji: '🧪', line: "Hello, I'm Flask! I'm a lightweight web framework she has used while building a secure online examination system. Small, flexible and ready to help!" },
   node: { name: 'Node.js & Express', emoji: '🌿', line: "We're Node.js and Express! We help her build server-side applications, REST endpoints, routes and middleware. The backend is our playground!" },
   next: { name: 'Next.js', emoji: '▲', line: "Hey, I'm Next.js! She uses me with TypeScript to build web applications and bring interfaces and application logic together." },
-  docker: { name: 'Docker', emoji: '🐳', line: "Hi! I'm Docker. I help package applications and their dependencies so they can run more consistently across environments." }
+  docker: { name: 'Docker', emoji: '🐳', line: "Hi! I'm Docker. I help package applications and their dependencies so they can run more consistently across environments." },
+
+  html: { name: 'HTML', emoji: '🧡', line: "Heyyy! I'm HTML. I give her web pages their structure — headings, sections, forms and all the little building blocks. I'm where every web idea begins!" },
+  css: { name: 'CSS', emoji: '💙', line: "Hiii! I'm CSS. I bring colour, layout and personality to her websites. She loves experimenting with me to turn a plain page into something that feels like her!" },
+  java: { name: 'Java', emoji: '☕', line: "Hello! I'm Java. I help her practise object-oriented programming and understand how structured applications are designed. I like keeping things organised!" },
 };
 const speechPanel = document.querySelector('#language-speech');
 const speechTitle = speechPanel?.querySelector('.speech-title');
