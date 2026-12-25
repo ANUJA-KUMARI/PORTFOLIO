@@ -29,3 +29,38 @@ body.note-open{overflow:hidden}
 /* Crop the stray sentence baked into the bottom of the reference artwork. */
 .photo-frame img,
 .about-character img{object-fit:contain;object-position:center top;background:#f3e6e6;}
+
+/* Give every scrapbook note its own breathing room. */
+.about-board{min-height:930px;max-width:1160px}
+.about-note{width:clamp(165px,18vw,205px);min-height:142px}
+.note-education{top:1%;left:2%;right:auto;bottom:auto}
+.note-experience{top:27%;left:2%;right:auto;bottom:auto}
+.note-interests{top:53%;left:2%;right:auto;bottom:auto}
+.note-next{top:79%;left:2%;right:auto;bottom:auto}
+.note-college{top:1%;right:2%;left:auto;bottom:auto}
+.note-sports{top:27%;right:2%;left:auto;bottom:auto}
+.note-personality{top:53%;right:2%;left:auto;bottom:auto}
+.note-funny{top:79%;right:2%;left:auto;bottom:auto;background:#f8dce4;transform:rotate(3deg)}
+@media(max-width:760px){
+  .about-board{min-height:0;max-width:560px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:28px 4px 12px}
+  .about-board .about-character{position:relative;top:auto;left:auto;right:auto;bottom:auto;transform:rotate(1deg);grid-column:1/-1;grid-row:1;width:min(72%,280px);justify-self:center;margin:12px 0 20px}
+  .about-board .about-character img{height:auto;max-height:350px;aspect-ratio: .89;object-fit:contain}
+  .about-board .about-note{position:relative;inset:auto;width:100%;min-height:132px;padding:20px 9px 12px}
+  .about-board .note-education{grid-column:1;grid-row:2}
+  .about-board .note-college{grid-column:2;grid-row:2}
+  .about-board .note-experience{grid-column:1;grid-row:3}
+  .about-board .note-sports{grid-column:2;grid-row:3}
+  .about-board .note-interests{grid-column:1;grid-row:4}
+  .about-board .note-personality{grid-column:2;grid-row:4}
+  .about-board .note-next{grid-column:1;grid-row:5}
+  .about-board .note-funny{grid-column:2;grid-row:5}
+  .about-board .about-doodle,.about-board .scribble-arrow{display:none}
+  .about-hint{margin-top:18px}
+}
+@media(max-width:390px){
+  .about-board{gap:14px 10px;padding-inline:0}
+  .about-board .about-note{min-height:124px;padding:18px 7px 10px}
+  .about-board .about-note strong{font-size:21px}
+  .about-board .about-note small{font-size:14px}
+  .about-board .about-character{width:min(78%,250px)}
+}
