@@ -288,3 +288,32 @@ body.note-open{overflow:hidden}
   .code-playground .buddy-art{height:clamp(112px,34vw,150px)}
   .code-playground .buddy-name{font-size:17px}
 }
+
+/* A gentle cherry-blossom breeze drifting from the upper-left tree. */
+.code-playground{position:relative;isolation:isolate;overflow:hidden}
+.blossom-breeze{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.code-playground .code-buddy{z-index:1}
+.playground-label{z-index:2}
+.language-speech{z-index:5}
+.blossom-branch{position:absolute;left:-14px;top:-14px;font-size:48px;opacity:.72;transform:rotate(-18deg);filter:drop-shadow(0 2px 2px rgba(80,50,60,.12))}
+.petal{position:absolute;left:-30px;top:var(--start-y);width:9px;height:13px;border-radius:90% 10% 90% 10%;background:linear-gradient(145deg,#ffdce8,#ed91b2);box-shadow:inset -1px -1px 2px rgba(184,91,128,.18);opacity:0;animation:blossom-drift var(--duration) linear var(--delay) infinite}
+.petal:nth-of-type(2n){width:7px;height:10px;background:linear-gradient(145deg,#fff0f4,#f3b4c9)}
+.petal-1{--start-y:12%;--duration:9s;--delay:-1s}
+.petal-2{--start-y:25%;--duration:12s;--delay:-7s}
+.petal-3{--start-y:42%;--duration:10s;--delay:-4s}
+.petal-4{--start-y:8%;--duration:13s;--delay:-9s}
+.petal-5{--start-y:62%;--duration:11s;--delay:-3s}
+.petal-6{--start-y:33%;--duration:14s;--delay:-11s}
+.petal-7{--start-y:76%;--duration:12s;--delay:-6s}
+.petal-8{--start-y:18%;--duration:10s;--delay:-8s}
+.petal-9{--start-y:54%;--duration:15s;--delay:-12s}
+.petal-10{--start-y:88%;--duration:11s;--delay:-5s}
+.petal-11{--start-y:47%;--duration:13s;--delay:-2s}
+.petal-12{--start-y:4%;--duration:14s;--delay:-10s}
+@keyframes blossom-drift{
+  0%{transform:translate3d(0,-18px,0) rotate(0deg);opacity:0}
+  10%{opacity:.78}
+  45%{transform:translate3d(42vw,35px,0) rotate(230deg)}
+  100%{transform:translate3d(105vw,150px,0) rotate(620deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.petal{animation:none;opacity:.3;left:var(--safe-left,12%)}}
