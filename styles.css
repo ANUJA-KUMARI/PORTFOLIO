@@ -317,3 +317,47 @@ body.note-open{overflow:hidden}
   100%{transform:translate3d(105vw,150px,0) rotate(620deg);opacity:0}
 }
 @media(prefers-reduced-motion:reduce){.petal{animation:none;opacity:.3;left:var(--safe-left,12%)}}
+
+/* Site-wide cherry blossom breeze: delicate petals drifting through every chapter. */
+body{position:relative}
+.global-blossom-breeze{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.topbar,main,footer{position:relative;z-index:2}
+.paper-grain{z-index:10}
+.global-petal{position:absolute;top:var(--y);left:-24px;width:9px;height:13px;border-radius:90% 10% 90% 10%;background:linear-gradient(145deg,#fff0f5 0%,#f5b6ca 58%,#e88eae 100%);box-shadow:inset -1px -1px 2px rgba(176,83,119,.16),0 1px 3px rgba(130,75,98,.08);opacity:0;animation:global-petal-float var(--t) linear var(--d) infinite}
+.global-petal:nth-child(3n){width:7px;height:10px;background:linear-gradient(145deg,#fff7f9,#f2c3d2)}
+.global-petal:nth-child(4n){width:11px;height:8px;border-radius:85% 15% 85% 15%}
+.global-petal-1{--y:4%;--t:17s;--d:-3s}
+.global-petal-2{--y:13%;--t:21s;--d:-14s}
+.global-petal-3{--y:22%;--t:19s;--d:-8s}
+.global-petal-4{--y:31%;--t:23s;--d:-18s}
+.global-petal-5{--y:40%;--t:18s;--d:-5s}
+.global-petal-6{--y:49%;--t:24s;--d:-20s}
+.global-petal-7{--y:58%;--t:20s;--d:-11s}
+.global-petal-8{--y:67%;--t:22s;--d:-16s}
+.global-petal-9{--y:76%;--t:19s;--d:-7s}
+.global-petal-10{--y:85%;--t:25s;--d:-22s}
+.global-petal-11{--y:94%;--t:21s;--d:-12s}
+.global-petal-12{--y:8%;--t:26s;--d:-23s}
+.global-petal-13{--y:18%;--t:18s;--d:-10s}
+.global-petal-14{--y:28%;--t:22s;--d:-4s}
+.global-petal-15{--y:38%;--t:25s;--d:-19s}
+.global-petal-16{--y:48%;--t:17s;--d:-9s}
+.global-petal-17{--y:58%;--t:23s;--d:-15s}
+.global-petal-18{--y:68%;--t:20s;--d:-2s}
+.global-petal-19{--y:78%;--t:24s;--d:-21s}
+.global-petal-20{--y:88%;--t:19s;--d:-13s}
+.global-petal-21{--y:2%;--t:22s;--d:-17s}
+.global-petal-22{--y:26%;--t:20s;--d:-6s}
+.global-petal-23{--y:44%;--t:26s;--d:-24s}
+.global-petal-24{--y:63%;--t:18s;--d:-1s}
+.global-petal-25{--y:81%;--t:23s;--d:-12s}
+.global-petal-26{--y:97%;--t:21s;--d:-19s}
+@keyframes global-petal-float{
+  0%{transform:translate3d(-2vw,-18px,0) rotate(-20deg);opacity:0}
+  8%{opacity:.68}
+  30%{transform:translate3d(27vw,15vh,0) rotate(115deg)}
+  62%{transform:translate3d(62vw,45vh,0) rotate(310deg)}
+  92%{opacity:.55}
+  100%{transform:translate3d(108vw,82vh,0) rotate(560deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.global-petal{animation:none;opacity:.18;left:var(--safe-left,20%)}}
