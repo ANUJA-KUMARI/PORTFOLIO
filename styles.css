@@ -320,8 +320,10 @@ body.note-open{overflow:hidden}
 
 /* Site-wide cherry blossom breeze: delicate petals drifting through every chapter. */
 body{position:relative}
-.global-blossom-breeze{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.topbar,main,footer{position:relative;z-index:2}
+.global-blossom-breeze{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+main{position:relative;z-index:auto}
+.hero,.about-scrapbook,.next-chapter,.toolbox-chapter,.footer{position:relative;z-index:0}
+.topbar{position:sticky;z-index:20}
 .paper-grain{z-index:10}
 .global-petal{position:absolute;top:var(--y);left:-24px;width:9px;height:13px;border-radius:90% 10% 90% 10%;background:linear-gradient(145deg,#fff0f5 0%,#f5b6ca 58%,#e88eae 100%);box-shadow:inset -1px -1px 2px rgba(176,83,119,.16),0 1px 3px rgba(130,75,98,.08);opacity:0;animation:global-petal-float var(--t) linear var(--d) infinite}
 .global-petal:nth-child(3n){width:7px;height:10px;background:linear-gradient(145deg,#fff7f9,#f2c3d2)}
